@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nafis Ahmed portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Nafis Ahmed, an Industrial and Production Engineering student. A visitor turns 3D CAD models, uses a simulated hospital laptop with ECG, echo and X-ray screens on a medical workstation, takes a jet engine apart and plays with an animated oil-mist machining thesis. Cream page, dark charcoal header, burnt orange accents, drifting engineering drawings behind everything.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@property --r{syntax:'<length>';inherits:true;initial-value:0px}
+:root{--cream:#FAF6EE;--char:#23262B;--gray:#E3DFD8;--org:#D9541E;--orgd:#B23F10;--ink:#2A2D33;--soft:#55585F;--card:rgba(227,223,216,.8);--h:'Saira Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);color-scheme:light;font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(48px,7vw,96px)}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px);font-weight:700}
+h3{font-size:27px;font-weight:700}
+p{margin:.6em 0;max-width:66ch}
+img,video,canvas{display:block;max-width:100%}
+a{color:var(--orgd)}
+.b{font:600 16px/1.2 Barlow,sans-serif;min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b:hover{background:var(--ink);color:var(--cream)}
+.b.o{background:var(--orgd);border-color:var(--orgd);color:#fff}.b.o:hover{background:#8f310b}
+.b[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+input[type=range]{accent-color:var(--org);width:100%;height:32px;margin:0;cursor:pointer}
+label{font-weight:600;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* tinted veil that opens around the pointer */
+.veil{position:relative;margin:0;overflow:hidden;border-radius:10px;cursor:crosshair;--r:0px;--x:50%;--y:50%;transition:--r .7s cubic-bezier(.2,.7,.2,1)}
+.veil img{width:100%;height:100%;object-fit:cover}
+.veil::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--v,rgba(35,38,43,.5));-webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 50px));mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 50px))}
+.veil:not(.on)::after{-webkit-mask:none;mask:none}
+.veil.on,.veil:focus-visible{--r:1700px}
+.veil:focus-visible::after{opacity:0}
+.stage{position:relative;overflow:hidden;border-radius:12px;background:var(--gray)}
+.stage>canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage>canvas:active{cursor:grabbing}
+.load{position:absolute;left:16px;bottom:12px;font-weight:600;font-size:15px;pointer-events:none;color:var(--ink)}
+.card{background:var(--card);border-radius:12px;padding:clamp(18px,2.4vw,30px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+header{background:var(--char);color:var(--cream)}
+nav{position:sticky;top:0;z-index:20;background:var(--char)}
+nav .w{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--cream);text-decoration:none;font-weight:500;padding:14px 0;min-height:52px;flex:none;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--org)}
+nav a:first-child{font:700 23px/1.1 var(--h);margin-right:auto}
+header{position:relative}.hero{position:relative;pointer-events:none;min-height:min(78vh,680px);display:flex;align-items:center;padding-block:36px 48px}.hero>div{width:52%}.hero .b{pointer-events:auto}
+.hero h1{font-size:clamp(76px,12.5vw,168px);font-weight:800;line-height:.84;color:var(--cream);text-transform:uppercase}
+.hero .k{font-size:clamp(18px,2vw,23px);font-weight:500;margin:22px 0 6px}
+.hero p{color:#d5d1c8}
+.hero .b{border-color:var(--cream);color:var(--cream)}.hero .b:hover{background:var(--cream);color:var(--char)}.hero .b.o{border-color:var(--orgd);color:#fff}
+#face{position:absolute;right:0;top:0;bottom:0;width:48%;border-radius:0;--v:rgba(35,38,43,.34)}#face img{object-position:56% 12%}#face::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--char),rgba(35,38,43,0) 34%)}
+@media(max-width:640px){#face{position:relative;width:100%;aspect-ratio:1/1.02}#face::before{background:linear-gradient(0deg,var(--char),rgba(35,38,43,0) 30%)}.hero{min-height:0;padding-block:0 40px;margin-top:-34px;z-index:2}.hero>div{width:100%}.hero h1{font-size:25vw}}
+</style>
+<nav aria-label="Sections"><div class="w"><a href="#top">Nafis Ahmed</a><a href="#about">About</a><a href="#workstation">Workstation</a><a href="#projects">Projects</a><a href="#thesis">Thesis</a><a href="#interests">Interests</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<header id="top"><figure class="veil" id="face" tabindex="0"><img src="portrait-full.jpg" alt="Nafis Ahmed in a dark suit, smiling, in front of a concrete wall" width="1254" height="1254"></figure><div class="w hero">
+<div>
+<h1>Nafis<br>Ahmed</h1>
+<p class="k">Industrial and Production Engineering, AUST</p>
+<p>I design things in SolidWorks and then get them built. I'm a fourth-year student looking to work in production planning and control, supply chain or quality control.</p>
+<div class="row" style="margin-top:22px"><a class="b o" href="#workstation">Try the medical workstation</a><a class="b" href="#contact">Contact me</a></div>
+</div>
+</div></header>
+<main>
+
+<style>
+.eh{margin-top:44px;font-size:31px}
+.edu{padding:0;margin-top:20px;overflow:hidden}#line{width:100%;height:270px}
+#steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#steps button{width:100%;height:100%;min-height:44px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:5px solid #c4bfb4;padding:14px clamp(10px,1.4vw,20px) 22px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:background .3s,border-color .3s}
+#steps button:hover{background:rgba(250,246,238,.6)}#steps .done{border-color:var(--char)}#steps [aria-pressed=true]{background:var(--cream);border-color:var(--org)}
+#steps :focus-visible{outline-offset:-4px}
+#steps span,.lead span{font:700 23px/1.2 var(--h);color:var(--orgd)}#steps b,.lead b{font-weight:600;line-height:1.3}#steps i,.lead i{font-style:normal;font-size:15.5px;line-height:1.4;color:var(--soft)}
+.lead{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.lead li{background:var(--card);border-radius:12px;padding:18px 22px;display:flex;flex-direction:column;gap:2px}
+@media(max-width:860px){#steps{grid-template-columns:minmax(0,1fr)}#steps button{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 12px;border-top:1px solid #c4bfb4;border-left:5px solid #c4bfb4;padding:11px 16px}#steps span{grid-row:1/3}}
+@media(max-width:640px){.lead{grid-template-columns:minmax(0,1fr);gap:10px}}
+.award{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-top:34px;background:var(--char);color:var(--cream);border-radius:12px;overflow:hidden}
+.award .veil{border-radius:0;aspect-ratio:780/880;min-height:100%;width:100%}.award .veil img{position:absolute;inset:0;object-position:50% 100%}
+.award>div{padding:clamp(24px,4vw,56px);align-self:center}.award h3{font-size:clamp(38px,5vw,60px)}.award p{color:#d5d1c8}
+.award dl{margin:26px 0 0;display:grid;gap:14px}.award dt{color:#bdb8ae;font-size:15px}.award dd{margin:0;font-weight:600}
+@media(max-width:640px){.award{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="w"><h2>Hello, I'm Nafis</h2>
+<p>I stay calm when something goes wrong and look for the practical fix. I want to deliver results that can be measured, and I keep learning to get there.</p>
+<h3 class="eh">Education, one station at a time</h3>
+<p>I study how raw material becomes a finished product, so here is my own production line. Pick a year to send the part there.</p>
+<div class="card edu"><canvas id="line" aria-hidden="true"></canvas><ol id="steps"><li><button aria-pressed="false"><span>2019</span><b>Secondary School Certificate</b><i>Dawood Public School and College</i></button></li><li><button aria-pressed="false"><span>2020–2021</span><b>Higher Secondary Certificate</b><i>Cantonment College, Jashore</i></button></li><li><button aria-pressed="false"><span>2023</span><b>Started BSc in Industrial and Production Engineering</b><i>Ahsanullah University of Science and Technology</i></button></li><li><button aria-pressed="false"><span>2026</span><b>Fourth year and thesis</b><i>Machining titanium with a plant-oil mist</i></button></li><li><button aria-pressed="false"><span>2027</span><b>Graduation, expected</b><i>Ready for the production floor</i></button></li></ol></div>
+<h3 class="eh">Leadership</h3>
+<ul class="lead"><li><span>June 2023</span><b>Batch Ambassador</b><i>IEOM AUST Student Chapter</i></li><li><span>June 2023</span><b>General Member</b><i>AUST Career Development Club</i></li><li><span>2021</span><b>Campus Ambassador</b><i>Prottoy</i></li></ul>
+</div></section>
+
+<style>
+#ws{height:min(78vh,700px);min-height:520px;margin-top:26px;background:#d9d4ca}
+#ws .bar{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none;z-index:5}
+#ws .bar>*{pointer-events:auto}
+#ws .b:not(.o){background:var(--cream)}#ws .b:not(.o):hover{background:var(--ink)}
+#ws .ex{position:absolute;left:14px;bottom:14px;z-index:5;background:rgba(250,246,238,.92);border-radius:8px;padding:8px 14px 4px;width:min(290px,calc(100% - 28px))}
+#ws.sit .ex{display:none}
+#ws .load{left:auto;right:16px}#ws.sit .load{display:none}@media(max-width:640px){#ws .load{display:none}}
+#lbl{position:absolute;z-index:4;pointer-events:none;background:var(--char);color:var(--cream);font-size:15px;font-weight:500;padding:5px 11px;border-radius:5px;transform:translate(14px,-120%);white-space:nowrap}
+#lbl:empty{display:none}
+#open{position:absolute;z-index:3;border:0;background:transparent;cursor:pointer;padding:0}
+#os{position:absolute;left:0;top:0;transform-origin:0 0;background:#14171b;color:#ece8df;container-type:size;font-size:15px;line-height:1.35;overflow:hidden}
+#ws:not(.sit) #os{pointer-events:none}
+#os.dock{width:100%!important;height:100%!important;transform:none!important;z-index:6;padding-top:70px}
+.osi{display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%}#panes{height:100%;min-height:0;overflow:hidden}
+.osi [role=tablist]{background:#0d0f12;display:flex;flex-direction:column;padding:8px;gap:4px}
+.osi button{font:600 15px/1.2 Barlow,sans-serif;color:inherit;background:#262b32;border:0;border-radius:5px;min-height:36px;padding:6px 11px;cursor:pointer}
+.osi button:hover{background:#3a414b}.osi button[aria-selected=true],.osi button[aria-pressed=true]{background:var(--orgd);color:#fff}
+.osi [role=tab]{text-align:left;background:transparent;min-height:42px}
+.osi small{margin-top:auto;color:#b1ada4;font-size:13px;padding:4px}
+.pane{display:flex;flex-direction:column;gap:8px;padding:10px 12px;height:100%;overflow:auto}
+.pane[hidden]{display:none}
+.pane canvas{flex:1;min-height:120px;width:100%;height:0;border-radius:4px;touch-action:none}
+.pane .row{gap:7px}.pane select{font:500 16px Barlow,sans-serif;background:#262b32;color:inherit;border:0;border-radius:5px;min-height:36px;padding:4px 8px}
+.pane .row label{display:flex;align-items:center;gap:7px;font-weight:500;flex:1 1 150px}
+.pane .row input{height:26px}
+.out{font-variant-numeric:tabular-nums;color:#ffb898}
+.pts button{display:grid;grid-template-columns:72px 1fr auto;gap:10px;text-align:left;width:100%;min-height:58px;align-items:center;font-weight:500}
+.pts b{font:700 21px var(--h)}
+.vit{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vit div{background:#1f242a;border-radius:6px;padding:8px 12px}.vit b{font:700 clamp(28px,8cqh,46px)/1 var(--h);display:block}
+#xwrap{flex:1;min-height:120px;overflow:hidden;background:#000;border-radius:4px;display:grid;place-items:center}
+#xwrap canvas{flex:none;height:100%;width:auto;min-height:0}
+@container(max-width:520px){.osi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.osi [role=tablist]{flex-direction:row;overflow-x:auto}.osi [role=tab]{flex:none}.osi small{display:none}}
+.trio{display:grid;grid-template-columns:minmax(0,.56fr) minmax(0,1.24fr) minmax(0,1.24fr);gap:18px;margin-top:18px}
+.trio>*{display:flex;flex-direction:column;gap:8px}
+.trio .veil,.trio video{height:340px;flex:none;border-radius:10px;width:100%;object-fit:contain;background:#fff}
+.trio p{margin:0;font-size:16px}.trio b{font:700 23px/1.2 var(--h);display:block}
+@media(max-width:820px){.trio{grid-template-columns:minmax(0,.6fr) minmax(0,1fr)}.trio>:last-child{grid-column:1/-1}.trio .veil{height:300px}.trio video{height:auto}}
+</style>
+<section id="workstation"><div class="w">
+<h2>Portable medical workstation</h2>
+<p>A trolley that takes a computer, drawers and supplies to the bedside. Sit down at the laptop and use it: every screen responds.</p>
+<div class="stage" id="ws"><canvas aria-label="3D model of the medical workstation in a hospital room. Drag to look around."></canvas>
+<div class="bar"><button class="b o" id="sit">Use the laptop</button></div>
+<div id="lbl"></div><button id="open" aria-label="Use the laptop" tabindex="-1"></button>
+<div id="os"><div class="osi"><div role="tablist" aria-label="Laptop apps"></div><div id="panes">
+<div class="pane pts" id="p-beds"></div>
+<div class="pane" id="p-ecg" hidden><div class="row"><select id="lead" aria-label="Lead"><option>II</option><option>I</option><option>aVR</option><option>V1</option><option>V5</option></select><select id="rhy" aria-label="Rhythm"><option value="n">Sinus rhythm</option><option value="a">Atrial fibrillation</option><option value="p">Premature beats</option></select><button id="spd">25 mm/s</button><button id="gn">10 mm/mV</button><button id="frz" aria-pressed="false">Freeze</button></div><canvas id="ecg" aria-label="ECG trace"></canvas><div class="row"><label>Heart rate <input type="range" id="hr" min="35" max="170"></label><span class="out" id="ecgo"></span></div></div>
+<div class="pane" id="p-echo" hidden><div class="row" id="emode"><button data-m="2d" aria-pressed="true">2D</button><button data-m="col" aria-pressed="false">Colour flow</button><button data-m="mm" aria-pressed="false">M-mode</button><span class="out" id="echoo"></span></div><canvas id="echo" aria-label="Simulated four-chamber echocardiogram"></canvas><div class="row"><label>Gain <input type="range" id="eg" min="40" max="180" value="105"></label><label>Depth <input type="range" id="ed" min="80" max="130" value="100"></label></div></div>
+<div class="pane" id="p-xray" hidden><div id="xwrap"><canvas id="xr" width="520" height="560" aria-label="Drawn chest X-ray"></canvas></div><div class="row"><label>Brightness <input type="range" id="xb" min="50" max="170" value="100"></label><label>Contrast <input type="range" id="xc" min="60" max="220" value="115"></label><label>Zoom <input type="range" id="xz" min="100" max="260" value="100"></label><button id="xi" aria-pressed="false">Invert</button></div></div>
+<div class="pane" id="p-vit" hidden><div class="vit"><div>Heart rate, bpm<b id="v1"></b></div><div>SpO₂, %<b id="v2"></b></div><div>Blood pressure, mmHg<b id="v3"></b></div><div>Breaths per min<b id="v4"></b></div></div><canvas id="ple" aria-label="Pulse waveform"></canvas><div class="row"><button id="cuff">Take blood pressure</button><span class="out" id="cuffo"></span></div></div>
+</div></div></div>
+<div class="ex"><label for="exw">Take it apart</label><input type="range" id="exw" min="0" max="100" value="0"></div>
+<div class="load">Drag to look around</div></div>
+<p style="font-size:15px;color:var(--soft)">The patients, readings and scans are simulated for this demo and are not for medical use.</p>
+<div class="award"><figure class="veil" tabindex="0" style="--v:rgba(35,38,43,.42)"><img src="award.jpg" alt="Nafis Ahmed holding the award beside the finished medical workstation, between two IPE Product Showcasing banners" width="780" height="1040" loading="lazy"></figure>
+<div><h3>1st runner-up</h3><p>The day our full-size workstation went on show, with the award in hand.</p><dl><div><dt>Event</dt><dd>IPE Product Showcasing, Fall 24, AUST</dd></div><div><dt>Built by</dt><dd>Group 03, a team of three</dd></div><div><dt>Supervisor</dt><dd>Prof. Dr. Mohammad Sarwar Morshed</dd></div></dl></div></div>
+<div class="trio">
+<div><figure class="veil" tabindex="0"><img src="prototype.jpg" alt="White 3D-printed scale model of the workstation" loading="lazy" style="object-position:50% 40%"></figure><p><b>3D-printed prototype</b>The scale model.</p></div>
+<div><figure class="veil" tabindex="0" style="--v:rgba(217,84,30,.5)"><img src="team.jpg" alt="Nafis and two teammates beside the finished full-size workstation" loading="lazy" style="object-position:50% 20%"></figure><p><b>The team</b>The three of us with the full-size build.</p></div>
+<div><video src="assembly.mp4" poster="assembly.jpg" controls muted loop playsinline preload="none"></video><p><b>SolidWorks assembly</b>How the parts come apart and go back together.</p></div>
+</div>
+</div></section>
+
+<style>
+.pj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:clamp(30px,5vw,64px)}
+.pj.f{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.pj.f>:first-child{order:2}.pj>.card{background:rgba(250,246,238,.86)}.pj .stage{height:clamp(340px,42vw,520px)}
+.pj .stage{background:rgba(227,223,216,.72)}
+.pj .ctl{margin-top:18px;display:grid;gap:12px}
+#coil{aspect-ratio:1300/848}#coil canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#coil:not(.on) canvas{opacity:.35}
+@media(max-width:760px){.pj,.pj.f{grid-template-columns:minmax(0,1fr)}.pj.f>:first-child{order:0}}
+</style>
+<section id="projects" style="padding-top:0"><div class="w">
+<h2>More projects you can handle</h2>
+<p>The three models below are the actual SolidWorks files, converted for the browser. Drag to turn them. Move over a photo to lift its tint.</p>
+
+<div class="pj"><div class="stage" id="jet"><canvas aria-label="3D jet engine model"></canvas><div class="load">Loading model</div></div>
+<div class="card"><h3>Jet engine</h3><p>Three parts share one axis: a fan at the front that pulls air in, a shaft that carries the rotation, and a housing that narrows toward the back so the flow speeds up.</p>
+<div class="ctl"><div><label for="jx">Pull apart</label><input type="range" id="jx" min="0" max="100" value="0"></div><div><label for="js">Fan speed</label><input type="range" id="js" min="0" max="100" value="35"></div><div class="row"><button class="b" id="jt" aria-pressed="false">See inside</button><button class="b" id="ja" aria-pressed="true">Airflow</button></div></div></div></div>
+
+<div class="pj f"><div class="stage" id="room"><canvas aria-label="3D CNC workstation room"></canvas><div class="load">Loading model</div></div>
+<div class="card"><h3>Ergonomic CNC workstation</h3><p>A machining room laid out around the person who runs it, with a desk for seated work, a taller table for standing work, and air moving through the room.</p>
+<div class="ctl"><div class="row" id="rb"></div><p id="rt" style="margin:0;min-height:3.2em"></p></div></div></div>
+
+<div class="pj"><div class="stage" id="opn"><canvas aria-label="3D bottle opener model"></canvas><div class="load">Loading model</div></div>
+<div class="card"><h3>Bottle opener</h3><p>A group project. The notched ring grips a screw cap, and the slotted end is there for crown caps. Finger grooves along the handle keep the hand from slipping.</p>
+<div class="ctl"><button class="b o" id="tw" style="justify-self:start">Open the bottle</button></div></div></div>
+
+<div class="pj f"><figure class="veil" id="coil" tabindex="0"><img src="coil.jpg" alt="Folded sheet-metal stand holding a mosquito coil on a workshop table" loading="lazy"><canvas></canvas></figure>
+<div class="card"><h3>Sheet-metal coil stand</h3><p>Cut and folded from flat sheet in the workshop. The centre strip holds the mosquito coil up, and the folded base sits under it to catch the ash.</p></div></div>
+</div></section>
+
+<style>
+#thesis{background:rgba(35,38,43,.95);color:var(--cream)}
+#thesis h2{max-width:22ch}#thesis p{color:#d5d1c8}
+#mql{width:100%;height:clamp(330px,46vw,560px);border-radius:12px;margin-top:26px;background:#2f333a}
+.tc{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;margin-top:18px;align-items:end}
+#thesis .b{border-color:var(--cream);color:var(--cream)}#thesis .b[aria-pressed=true]{background:var(--orgd);border-color:var(--orgd);color:#fff}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:40px}
+@media(max-width:760px){.tc,.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="thesis"><div class="w">
+<h2>Thesis: cutting titanium with a mist of plant oil</h2>
+<p>Performance Evaluation of Castor and Cottonseed Oil Blend as an MQL Cutting Fluid in Turning of Titanium Alloy (Ti-6Al-4V)</p>
+<canvas id="mql" aria-label="Animated view of a titanium bar being turned while an oil mist reaches the cutting edge"></canvas>
+<div class="tc"><div class="row" id="cool"><button class="b" data-c="dry" aria-pressed="false">Dry</button><button class="b" data-c="flood" aria-pressed="false">Flood</button><button class="b" data-c="mql" aria-pressed="true">Oil mist (MQL)</button></div>
+<div><label for="cas" id="casl"></label><input type="range" id="cas" min="0" max="100" value="50"></div><div><label for="rpm">Bar speed</label><input type="range" id="rpm" min="15" max="100" value="45"></div></div>
+<p id="mqt" aria-live="polite" style="min-height:3.2em"></p>
+<div class="why"><div><h3>Why titanium is hard to cut</h3><p>It conducts heat poorly, so the heat stays at the tool tip instead of leaving with the chip. The edge wears quickly.</p></div><div><h3>What the mist does</h3><p>Minimum quantity lubrication sends a fine spray of oil in compressed air straight to the cut. It typically uses millilitres an hour, where flooding uses litres a minute.</p></div><div><h3>Why blend these two oils</h3><p>Castor oil is thick and clings to metal. Cottonseed oil is thinner and flows easily. A blend looks for a film that lasts and still sprays well.</p></div></div>
+<p style="font-size:15px;margin-top:26px">The animation explains the idea and does not show test results. Viscosity is an estimate from approximate textbook values for the two oils.</p>
+</div></section>
+
+<style>
+.ints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.ints article{background:var(--card);border-radius:12px;overflow:hidden}
+.ints canvas{width:100%;height:210px}.ints div{padding:4px 20px 18px}.ints p{font-size:16px;margin:.4em 0 0}
+@media(max-width:900px){.ints{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ints{grid-template-columns:minmax(0,1fr)}}
+#off{width:100%;height:240px;border-radius:12px;margin-top:18px}
+</style>
+<section id="interests"><div class="w">
+<h2>What I want to work on</h2>
+<div class="ints" id="ints"></div>
+<h3 style="margin-top:48px">Away from the desk</h3>
+<p>Travelling to new places, following football, bike riding, video games and time with my family.</p>
+<canvas id="off" aria-label="Animated scene with a rider on a road, a rolling football and a plane overhead"></canvas>
+</div></section>
+
+<style>
+.bg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.bg2 ul{list-style:none;padding:0;margin:14px 0 0}.bg2 li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid #c4bfb4}
+.bg2 li b{font-weight:600}.bg2 li span{color:var(--soft)}.bg2 li>:first-child{font:700 20px/1.3 var(--h);color:var(--orgd)}
+.bg2 .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,4vw,56px)}
+.sk li{grid-template-columns:170px minmax(0,1fr)}
+.bg2 .pl li{display:block;font:400 17px/1.5 Barlow,sans-serif;color:var(--ink);padding:7px 0}
+@media(max-width:760px){.bg2,.bg2 .wide{grid-template-columns:minmax(0,1fr)}.sk li{grid-template-columns:minmax(0,1fr);gap:2px}}
+footer{background:var(--char);color:var(--cream)}
+footer .w{padding-block:clamp(44px,6vw,84px)}
+footer dl{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px 40px}footer dt{color:#bdb8ae;font-size:15px}footer dd{margin:0;font:700 clamp(21px,2.7vw,31px)/1.2 var(--h);display:flex;flex-wrap:wrap;gap:12px;align-items:center;overflow-wrap:anywhere}
+footer a{color:var(--cream)}footer .b{border-color:var(--cream);color:var(--cream);font-size:15px}footer .b:hover{background:var(--cream);color:var(--char)}
+</style>
+<section id="skills" style="padding-top:0"><div class="w">
+<h2>Skills</h2>
+<div class="bg2">
+<div class="card wide"><div><h3>Tools and languages</h3><ul class="sk">
+<li><span>Engineering</span><div>SolidWorks, MATLAB (basic)</div></li><li><span>Programming</span><div>C, C++ (basic)</div></li><li><span>Office</span><div>Excel, Word, PowerPoint</div></li><li><span>Digital</span><div>Canva design (basic), digital marketing (basic)</div></li><li><span>Other</span><div>E-return fixation, multitasking</div></li><li><span>Languages</span><div>English, Hindi (basic)</div></li></ul></div>
+<div><h3>Working with people</h3><ul class="pl"><li>Leadership and team coordination</li><li>Event planning and management</li><li>Communication and presentation</li><li>Volunteer and people management</li><li>Problem solving and decision making</li><li>Teamwork and collaboration</li><li>Time management and adaptability</li></ul></div></div>
+</div></div></section>
+</main>
+<footer id="contact"><div class="w"><div><h2>Let's build something</h2>
+<dl><div><dt>Email</dt><dd><a href="mailto:Nafisahmed0002@gmail.com">Nafisahmed0002@gmail.com</a><button class="b" data-copy="Nafisahmed0002@gmail.com">Copy</button></dd></div>
+<div><dt>Phone</dt><dd><a href="tel:+8801999639759">01999639759</a><button class="b" data-copy="01999639759">Copy</button></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nafis-ahmed-057569223">nafis-ahmed-057569223</a></dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/thesisnafisahmed-lang/nafisahmed">thesisnafisahmed-lang/nafisahmed</a></dd></div>
+<div><dt>Home</dt><dd>Jashore, Bangladesh</dd></div></dl></div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scenes2d.js"></script>
+<script src="education.js"></script>
+<script src="laptop.js"></script>
+<script src="models3d.js"></script>
+</body>
+</html>
